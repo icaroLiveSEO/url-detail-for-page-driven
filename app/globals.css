@@ -1,0 +1,180 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+    /* JourneySEO Color Palette */
+    --journey-orange: #ff6b35;
+    --journey-orange-light: #ff8a65;
+    --journey-orange-dark: #e55a2b;
+    --journey-red: #dc3545;
+    --journey-yellow: #ffc107;
+    --journey-blue: #17a2b8;
+    --journey-green: #28a745;
+
+    /* Neutral Colors */
+    --journey-white: #ffffff;
+    --journey-gray-50: #f8f9fa;
+    --journey-gray-100: #e9ecef;
+    --journey-gray-500: #6c757d;
+    --journey-gray-700: #343a40;
+    --journey-gray-900: #212529;
+
+    /* Legacy variables for compatibility */
+    --background: var(--journey-gray-50);
+    --foreground: var(--journey-gray-900);
+    --card: var(--journey-white);
+    --card-foreground: var(--journey-gray-900);
+    --popover: var(--journey-white);
+    --popover-foreground: var(--journey-gray-900);
+    --primary: var(--journey-orange);
+    --primary-foreground: var(--journey-white);
+    --secondary: var(--journey-gray-100);
+    --secondary-foreground: var(--journey-gray-700);
+    --muted: var(--journey-gray-50);
+    --muted-foreground: var(--journey-gray-500);
+    --accent: var(--journey-gray-100);
+    --accent-foreground: var(--journey-gray-700);
+    --destructive: var(--journey-red);
+    --destructive-foreground: var(--journey-white);
+    --border: var(--journey-gray-100);
+    --input: var(--journey-gray-100);
+    --ring: var(--journey-orange);
+    --chart-1: var(--journey-orange);
+    --chart-2: var(--journey-blue);
+    --chart-3: var(--journey-green);
+    --chart-4: var(--journey-yellow);
+    --chart-5: var(--journey-red);
+    --radius: 0.75rem;
+
+    /* Sidebar with JourneySEO Orange */
+    --sidebar: var(--journey-orange);
+    --sidebar-foreground: var(--journey-white);
+    --sidebar-primary: var(--journey-white);
+    --sidebar-primary-foreground: var(--journey-orange);
+    --sidebar-accent: var(--journey-orange-light);
+    --sidebar-accent-foreground: var(--journey-white);
+    --sidebar-border: var(--journey-orange-dark);
+    --sidebar-ring: var(--journey-orange-light);
+}
+
+.dark {
+    --background: var(--journey-gray-900);
+    --foreground: var(--journey-white);
+    --card: var(--journey-gray-700);
+    --card-foreground: var(--journey-white);
+    --popover: var(--journey-gray-700);
+    --popover-foreground: var(--journey-white);
+    --primary: var(--journey-orange);
+    --primary-foreground: var(--journey-white);
+    --secondary: var(--journey-gray-700);
+    --secondary-foreground: var(--journey-white);
+    --muted: var(--journey-gray-700);
+    --muted-foreground: var(--journey-gray-500);
+    --accent: var(--journey-gray-700);
+    --accent-foreground: var(--journey-white);
+    --destructive: var(--journey-red);
+    --destructive-foreground: var(--journey-white);
+    --border: var(--journey-gray-700);
+    --input: var(--journey-gray-700);
+    --ring: var(--journey-orange);
+    --chart-1: var(--journey-orange);
+    --chart-2: var(--journey-blue);
+    --chart-3: var(--journey-green);
+    --chart-4: var(--journey-yellow);
+    --chart-5: var(--journey-red);
+    --sidebar: var(--journey-orange-dark);
+    --sidebar-foreground: var(--journey-white);
+    --sidebar-primary: var(--journey-white);
+    --sidebar-primary-foreground: var(--journey-orange-dark);
+    --sidebar-accent: var(--journey-orange);
+    --sidebar-accent-foreground: var(--journey-white);
+    --sidebar-border: var(--journey-orange);
+    --sidebar-ring: var(--journey-orange-light);
+}
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+            Roboto, sans-serif;
+    }
+}
+
+/* JourneySEO Custom Utilities */
+@layer utilities {
+    .journey-orange {
+        color: var(--journey-orange);
+    }
+
+    .journey-orange-bg {
+        background-color: var(--journey-orange);
+    }
+
+    .journey-orange-border {
+        border-color: var(--journey-orange);
+    }
+
+    .status-critical {
+        color: var(--journey-red);
+        background-color: rgba(220, 53, 69, 0.1);
+    }
+
+    .status-warning {
+        color: var(--journey-yellow);
+        background-color: rgba(255, 193, 7, 0.1);
+    }
+
+    .status-info {
+        color: var(--journey-blue);
+        background-color: rgba(23, 162, 184, 0.1);
+    }
+
+    .status-success {
+        color: var(--journey-green);
+        background-color: rgba(40, 167, 69, 0.1);
+    }
+}
